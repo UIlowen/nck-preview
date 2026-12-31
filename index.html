@@ -624,6 +624,10 @@ tbody tr:hover td{background:#FAFCFF}
 /* 弹窗表单校验 + 上传预览 + 保存后行高亮（新增/编辑弹窗统一规范） */
 .field input[type=password]{width:100%;border:1px solid #DCE3EC;border-radius:8px;padding:0 13px;font:inherit;font-size:13.5px;color:var(--ink);outline:none;background:#fff;height:40px}
 .field input[type=password]:focus{border-color:var(--admin-blue)}
+/* 只读 / 不可改字段统一置灰：浅灰底 + 灰字，与可编辑的白底字段一眼区分 */
+.field input[readonly],.field textarea[readonly],.field input:disabled,.field select:disabled,.field textarea:disabled{background:#F1F4F8;color:#66788A;-webkit-text-fill-color:#66788A;border-color:#E1E8F0;cursor:not-allowed;opacity:1}
+.field input[readonly]:focus,.field textarea[readonly]:focus{border-color:#E1E8F0}
+.field:has(>input[readonly])>label,.field:has(>textarea[readonly])>label,.field:has(>input:disabled)>label,.field:has(>select:disabled)>label,.field:has(>textarea:disabled)>label{color:#93A3B3}
 .field-error{display:none;margin-top:6px;font-size:12px;color:var(--red);line-height:1.5}
 .field.invalid .field-error{display:block}
 .field.invalid input[type=text],.field.invalid input[type=password],.field.invalid select,.field.invalid textarea{border-color:var(--red);box-shadow:0 0 0 3px rgba(245,83,75,.12)}
@@ -1742,9 +1746,9 @@ button.upload-box:hover{border-color:var(--admin-blue);color:#5A6B7A}
         <div class="card">
           <form class="form-grid" onsubmit="return false">
             <div class="field"><label>页面名称</label><input type="text" value="集团概况"></div>
-            <div class="field"><label>前台栏目</label><input type="text" value="关于我们 · 集团概况" readonly aria-label="前台栏目"><div class="field-hint">系统自动生成，不可手填路径</div></div>
+            <div class="field"><label>前台栏目</label><input type="text" value="关于我们 · 集团概况" readonly disabled aria-label="前台栏目"><div class="field-hint">系统自动生成，不可手填路径</div></div>
             <div class="field"><label>状态</label><select><option selected>已发布</option><option>草稿</option></select></div>
-            <div class="field"><label>更新时间</label><input type="text" value="2026-12-20"></div>
+            <div class="field"><label>更新时间</label><input type="text" value="2026-12-20" readonly disabled aria-label="更新时间"><div class="field-hint">系统自动生成，保存后自动更新</div></div>
             <div class="field full"><label>正文</label><textarea rows="10">南通产业控股集团有限公司（以下简称产控集团）是经南通市委市政府批准，于2005年组建的国有独资企业，注册资本金50亿元，资产总额814亿元，净资产357亿元，主体信用评级AAA。目前共有投资企业24家，全资控股企业13家、参股企业10家，其中控股上市公司4家。集团连续多年获评市属企业高质量发展考核第一等次，荣获全市基层党建工作示范点，入选江苏省服务业100强。
 
 产控集团主要职能职责是先进制造业的投资、运营和管理；现代服务业的投资、运营和管理（股权投资、基金投资、金融投资与服务、资产管理运营等）；战略性新兴产业的投资、运营和管理。重点围绕高质量发展，突出产业+资本双轮驱动，布局产业资本运营、金融投资、不动产运营管理三大板块。</textarea></div>
@@ -1885,7 +1889,7 @@ button.upload-box:hover{border-color:var(--admin-blue);color:#5A6B7A}
           </div>
           <form class="form-grid" onsubmit="return false">
             <div class="field full"><label><i>*</i>标题</label><input type="text" id="article-title" placeholder="请输入文章标题"></div>
-            <div class="field"><label>所属栏目</label><select id="article-col"><option>集团要闻</option><option>企业动态</option><option>通知公告</option></select></div>
+            <div class="field"><label>所属栏目</label><select id="article-col"><option>集团要闻</option><option>企业动态</option><option>通知公告</option></select><div class="field-hint" id="article-col-hint" hidden>人才招聘栏目固定，不可更改</div></div>
             <div class="field"><label>发布时间</label><input type="text" value="2026-12-25 09:00"></div>
             <div class="field"><label>作者</label><input type="text" placeholder="请输入作者"></div>
             <div class="field"><label>来源</label><input type="text" placeholder="请输入来源"></div>
@@ -2532,6 +2536,8 @@ button.upload-box:hover{border-color:var(--admin-blue);color:#5A6B7A}
         var colOptions=isRecruit?['人才招聘']:['集团要闻','企业动态','通知公告'];
         colEl.innerHTML=colOptions.map(function(name){return '<option>'+name+'</option>';}).join('');
         colEl.disabled=isRecruit;
+        var colHint=document.getElementById('article-col-hint');
+        if(colHint)colHint.hidden=!isRecruit;
         colEl.value=colOptions.indexOf(col)>-1?col:colOptions[0];
       }
       document.querySelectorAll('#page-article-edit .article-return').forEach(function(b){b.setAttribute('data-goto',back);});
